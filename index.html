@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MS Education Academy - Telephone Directory</title>
+<link rel="icon" type="image/png" href="images/DE.png">
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Segoe UI, Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.12);
+    overflow: hidden;
+}
+
+/* HEADER */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 25px;
+    background: white;
+    border-bottom: 5px solid #004080;
+}
+
+.logo-left,
+.logo-right {
+    width: 180px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.logo-left {
+    transform: translateX(50px);
+}
+
+.logo-left img,
+.logo-right img {
+    height: 55px;
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+}
+
+.title {
+    flex: 1;
+    text-align: center;
+}
+
+.title h1 {
+    color: #004080;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.title p {
+    margin-top: 5px;
+    color: #666;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* SEARCH */
+
+.search-panel {
+    padding: 20px;
+}
+
+.search-box {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #d9e3f0;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.search-box:focus {
+    outline: none;
+    border-color: #004080;
+}
+
+/* RESULTS */
+
+.results-info {
+    padding: 0 20px 15px;
+    color: #004080;
+    font-weight: 600;
+}
+
+.card-container {
+    padding: 0 20px 25px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.branch-card {
+    background: #fff;
+    border: 1px solid #dce5f0;
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.branch-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0,64,128,0.15);
+    border-color: #004080;
+}
+
+.branch-card h3 {
+    color: #004080;
+    font-size: 17px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e5edf7;
+}
+
+.detail {
+    margin: 10px 0;
+    font-size: 14px;
+    color: #444;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.detail strong {
+    color: #333;
+}
+
+.button-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.call-btn {
+    flex: 1;
+    text-align: center;
+    background: #28a745;
+    color: white;
+    text-decoration: none;
+    padding: 9px 8px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.call-btn:hover {
+    background: #218838;
+}
+
+.call-btn.principal {
+    background: #004080;
+}
+
+.call-btn.principal:hover {
+    background: #002f60;
+}
+
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 35px;
+    color: #777;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+/* FOOTER */
+
+.footer {
+    padding: 12px;
+    background: #004080;
+    color: white;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* TABLET */
+
+@media(max-width: 900px) {
+
+    .card-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .logo-left,
+    .logo-right {
+        width: 120px;
+    }
+
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .header {
+        flex-direction: row;
+        padding: 12px 8px;
+        gap: 5px;
+    }
+
+    .logo-left,
+    .logo-right {
+        width: 65px;
+        height: 75px;
+    }
+
+    .logo-left img,
+    .logo-right img {
+        height: 35px;
+        width: auto;
+        max-width: none;
+    }
+
+    .title h1 {
+        font-size: 18px;
+        letter-spacing: 0;
+    }
+
+    .title p {
+        font-size: 12px;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+        padding: 0 12px 20px;
+    }
+
+    .search-panel {
+        padding: 15px 12px;
+    }
+
+    .search-box {
+        font-size: 14px;
+    }
+
+    .results-info {
+        padding: 0 12px 12px;
+    }
+
+    .branch-card {
+        padding: 15px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="logo-left">
+            <img src="images/MSEA.png"
+                 alt="MS Education Academy">
+        </div>
+
+        <div class="title">
+            <h1>TELEPHONE DIRECTORY</h1>
+            <h3>MS Education Academy - Branches</h3>
+        </div>
+
+        <div class="logo-right">
+            <img src="images/DE.png"
+                 alt="DE Logo">
+        </div>
+
+    </div>
+
+    <!-- SEARCH -->
+
+    <div class="search-panel">
+
+        <input
+            type="text"
+            id="searchBox"
+            class="search-box"
+            placeholder="Search Branch, Counsellor or Mobile Number..."
+            oninput="searchDirectory()">
+
+    </div>
+
+    <!-- RESULTS COUNT -->
+
+    <div class="results-info" id="resultsInfo"></div>
+
+    <!-- CARD RESULTS -->
+
+    <div class="card-container" id="directoryCards"></div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        MS Education Academy | Telephone Directory
+    </div>
+
+</div>
+
+<script>
+
+// DIRECTORY DATA
+
+const directory = [
+
+{branch:"MS Creative Kids Tolichowki",counsellor:"Sumaiya",counsellorNo:"9704478074",principalNo:"6309644903"},
+
+{branch:"MS Creative School Charminar Boys",counsellor:"Asma Fatima",counsellorNo:"7075193822",principalNo:"7780792202"},
+
+{branch:"MS Creative School Charminar Girls",counsellor:"Zaiba Fatima",counsellorNo:"8790342137",principalNo:"9131543563"},
+
+{branch:"MS Creative School Madannapet",counsellor:"Nasreen",counsellorNo:"9705901978",principalNo:"9246566722"},
+
+{branch:"MS Creative School Malakpet",counsellor:"Afreen",counsellorNo:"9052118001",principalNo:"9390406795"},
+
+{branch:"MS Creative School Malakpet Boys",counsellor:"Zenab",counsellorNo:"9327206663",principalNo:"9182738977"},
+
+{branch:"MS Creative School Malakpet Girls",counsellor:"Rubeena",counsellorNo:"8688605677",principalNo:"7032115149"},
+
+{branch:"MS Creative School Midhani Boys",counsellor:"Ateefa",counsellorNo:"6305726904",principalNo:"7995666922"},
+
+{branch:"MS Creative School Midhani Girls",counsellor:"Ateefa",counsellorNo:"6305726904",principalNo:"7095823490"},
+
+{branch:"MS Creative School Musheerabad",counsellor:"Neha",counsellorNo:"6309552870",principalNo:"7013989368"},
+
+{branch:"MS Creative School Rajendranagar",counsellor:"Arshia Parveen",counsellorNo:"9908474216",principalNo:"8790275847"},
+
+{branch:"MS Creative School Rajendranagar Boys",counsellor:"Arshia Parveen",counsellorNo:"9908474216",principalNo:"8977016122"},
+
+{branch:"MS Creative School Rajendranagar Girls",counsellor:"Arshia Parveen",counsellorNo:"9908474216",principalNo:"9248005122"},
+
+{branch:"MS Creative School Shastripuram",counsellor:"Farhat",counsellorNo:"7989154059",principalNo:"7702370066"},
+
+{branch:"MS Creative School Sitaphalmandi",counsellor:"Zaheda",counsellorNo:"8309789070",principalNo:"9908455822"},
+
+{branch:"MS Creative School Suncity",counsellor:"Umera",counsellorNo:"9912839603",principalNo:"7995503922"},
+
+{branch:"MS Creative School Tolichowki",counsellor:"",counsellorNo:"",principalNo:"7386107022"},
+
+{branch:"MS Creative School Tolichowki Boys",counsellor:"Aafreen Begum",counsellorNo:"7288985176",principalNo:"9248002622"},
+
+{branch:"MS Creative School Tolichowki Girls",counsellor:"Sara Tasneem",counsellorNo:"9581237097",principalNo:"9618988622"},
+
+{branch:"MS Future School Mallepally Boys",counsellor:"Shazia Begum",counsellorNo:"7075531855",principalNo:"9248006122"},
+
+{branch:"MS Future School Mallepally Girls",counsellor:"Afsha Jabeen",counsellorNo:"9032694169",principalNo:"7995574922"},
+
+{branch:"MS Creative School Muradnagar Girls",counsellor:"Fouzia",counsellorNo:"7702946022",principalNo:"9246201322"},
+
+{branch:"MS Creative School Muradnagar Boys",counsellor:"Fouzia",counsellorNo:"9866239292",principalNo:"9949973231"},
+
+{branch:"MS Creative Kids Mumbra Branch",counsellor:"Landline 1",counsellorNo:"9573417722",principalNo:"8454039161"},
+
+{branch:"MS Creative Kids Mira Road",counsellor:"Landline",counsellorNo:"9573637722",principalNo:"9820639222"}
+
+];
+
+
+// RENDER CARDS
+
+function renderCards(data) {
+
+    const container =
+        document.getElementById("directoryCards");
+
+    container.innerHTML = "";
+
+    document.getElementById("resultsInfo").textContent =
+        "Showing " + data.length +
+        " of " + directory.length + " branches";
+
+    if (data.length === 0) {
+
+        container.innerHTML =
+            '<div class="no-results">No matching branch found!</div>';
+
+        return;
+    }
+
+    data.forEach(item => {
+
+        const counsellorButton = item.counsellorNo
+            ? `<a class="call-btn"
+                 href="tel:${item.counsellorNo}">
+                 Call Counsellor
+               </a>`
+            : "";
+
+        const principalButton = item.principalNo
+            ? `<a class="call-btn principal"
+                 href="tel:${item.principalNo}">
+                 Call Principal
+               </a>`
+            : "";
+
+        const card = document.createElement("div");
+
+        card.className = "branch-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = item.branch;
+
+        const counsellor = document.createElement("div");
+        counsellor.className = "detail";
+        counsellor.innerHTML = "<strong>Counsellor:</strong> ";
+
+        const counsellorName = document.createTextNode(
+            item.counsellor || "Not Available"
+        );
+
+        counsellor.appendChild(counsellorName);
+
+        const counsellorNumber = document.createElement("div");
+        counsellorNumber.className = "detail";
+        counsellorNumber.innerHTML =
+            "<strong>Counsellor Number:</strong> ";
+
+        counsellorNumber.appendChild(
+            document.createTextNode(
+                item.counsellorNo || "Not Available"
+            )
+        );
+
+        const principalNumber = document.createElement("div");
+        principalNumber.className = "detail";
+        principalNumber.innerHTML =
+            "<strong>Principal Number:</strong> ";
+
+        principalNumber.appendChild(
+            document.createTextNode(
+                item.principalNo || "Not Available"
+            )
+        );
+
+        const buttons = document.createElement("div");
+        buttons.className = "button-group";
+        buttons.innerHTML =
+            counsellorButton + principalButton;
+
+        card.appendChild(heading);
+        card.appendChild(counsellor);
+        card.appendChild(counsellorNumber);
+        card.appendChild(principalNumber);
+        card.appendChild(buttons);
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+// SEARCH DIRECTORY
+
+function searchDirectory() {
+
+    let value = document
+        .getElementById("searchBox")
+        .value
+        .toLowerCase()
+        .trim();
+
+    let filtered = directory.filter(item =>
+
+        item.branch.toLowerCase().includes(value) ||
+
+        item.counsellor.toLowerCase().includes(value) ||
+
+        item.counsellorNo.includes(value) ||
+
+        item.principalNo.includes(value)
+
+    );
+
+    renderCards(filtered);
+
+}
+
+
+// INITIAL DISPLAY
+
+renderCards(directory);
+
+</script>
+
+</body>
+</html>
