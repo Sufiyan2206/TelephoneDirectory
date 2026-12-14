@@ -100,6 +100,30 @@ body {
     border-color: #004080;
 }
 
+.directory-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 0 20px 20px;
+}
+
+.directory-tab {
+    flex: 1;
+    padding: 11px 12px;
+    border: 1px solid #004080;
+    border-radius: 6px;
+    background: #fff;
+    color: #004080;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.directory-tab:hover,
+.directory-tab.active {
+    background: #004080;
+    color: #fff;
+}
+
 /* RESULTS */
 
 .results-info {
@@ -138,15 +162,46 @@ body {
     border-bottom: 2px solid #e5edf7;
 }
 
-.detail {
-    margin: 10px 0;
-    font-size: 14px;
+.details-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
     color: #444;
-    line-height: 1.5;
+    table-layout: fixed;
+}
+
+.details-table th,
+.details-table td {
+    padding: 8px;
+    border: 1px solid #dce5f0;
+    text-align: left;
+    vertical-align: top;
     overflow-wrap: anywhere;
 }
 
-.detail strong {
+.details-table th {
+    background: #004080;
+    color: #fff;
+    font-weight: 600;
+}
+
+.details-table th:first-child,
+.details-table td:first-child {
+    width: 28%;
+}
+
+.details-table th:nth-child(2),
+.details-table td:nth-child(2) {
+    width: 42%;
+}
+
+.details-table th:nth-child(3),
+.details-table td:nth-child(3) {
+    width: 30%;
+}
+
+.details-table td:first-child {
+    font-weight: 600;
     color: #333;
 }
 
@@ -178,6 +233,14 @@ body {
 
 .call-btn.principal:hover {
     background: #002f60;
+}
+
+.call-btn.accountant {
+    background: #c77900;
+}
+
+.call-btn.accountant:hover {
+    background: #9e6100;
 }
 
 .no-results {
@@ -314,6 +377,33 @@ body {
 
     </div>
 
+    <!-- DIRECTORY TABS -->
+
+    <div class="directory-tabs"
+         role="tablist"
+         aria-label="Directory categories">
+        <button class="directory-tab active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                onclick="switchTab('School')">School</button>
+        <button class="directory-tab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                onclick="switchTab('Junior College')">Junior College</button>
+        <button class="directory-tab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                onclick="switchTab('Degree College')">Degree College</button>
+        <button class="directory-tab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                onclick="switchTab('Hifz Academy')">Hifz Academy</button>
+    </div>
+
     <!-- RESULTS COUNT -->
 
     <div class="results-info" id="resultsInfo"></div>
@@ -382,20 +472,159 @@ const directory = [
 
 {branch:"MS Creative School Tolichowki Girls",counsellor:"Sara Tasneem",counsellorNo:"9581237097",principalNo:"9618988622",landlineNo:["23568422","23568522","23568622"],accountantName:"Wajid Khan",accountantNo:"9515045113"},
 
-{branch:"MS Creative Kids Mumbra Branch",counsellor:"Landline 1",counsellorNo:"9573417722",principalNo:"8454039161"},
 
-{branch:"MS Creative Kids Mira Road",counsellor:"Landline",counsellorNo:"9573637722",principalNo:"9820639222"}
+
+,
+
+{branch:"MS Degree College - Asif Nagar Women",category:"Degree College",accountantName:"Rizwana Begum",accountantNo:"7287058566",principalName:"Hafsa Quraishi",principalNo:"9248008422",branchDirector:"Shahida Sultana",branchDirectorNo:"9248001422"},
+
+{branch:"MS Degree College - Charminar Women",category:"Degree College",accountantName:"Fariya Rahman",accountantNo:"8790768822",principalName:"Fatima Rafeeq",principalNo:"8790768822",branchDirector:"Ahmed Abdul Wasay",branchDirectorNo:"9030045322"},
+
+{branch:"MS Degree College - Malakpet Women",category:"Degree College",accountantName:"Alishma Khan",accountantNo:"8171499346",principalName:"Qamar Unissa",principalNo:"9246201622",branchDirector:"Sarah Yasmeen",branchDirectorNo:"9246210722"},
+
+{branch:"MS Degree College - Tolichowki Women",category:"Degree College",accountantName:"Maliha Tabassum",accountantNo:"8686282738",principalName:"Rumaisa Yusra",principalNo:"9248000322",branchDirector:"Mohammed Ghousuddin",branchDirectorNo:"9248001822"},
+
+{branch:"MS IOE - Malakpet",category:"Junior College",accountantName:"Shaik Rahmathullauddin",accountantNo:"9100954956",principalName:"Mohammed Abdul Basith",principalNo:"9248001422",branchDirector:"Shahida Sultana",branchDirectorNo:"9248001422"},
+
+{branch:"MS IOE - Mehdipatnam",category:"Junior College",accountantName:"Bellary Vahid Basha",accountantNo:"9030151710",principalName:"Shahida Sultana",principalNo:"9246563622",branchDirector:"Shahida Sultana",branchDirectorNo:"9248001422"},
+
+{branch:"MS Junior College - Mehdipatnam Girls",category:"Junior College",accountantName:"Uzma Fatima",accountantNo:"9849364625",principalName:"Amena Khatoon",principalNo:"7661967593",branchDirector:"Fouzan Ahmed",branchDirectorNo:"9866465124"},
+
+{branch:"MS Junior College - Aramghar",category:"Junior College",accountantName:"Irfan Baig",accountantNo:["7989603614","9177094627"],principalName:"Shanaz Sultana / Waheeda Begum",principalNo:"9246560922",branchDirector:"Mohd Suhail Ali",branchDirectorNo:"9032014522"},
+
+{branch:"MS Junior College - Charminar Boys",category:"Junior College",accountantName:"Mohammed Mujaheed Ali",accountantNo:"9515034554",principalName:"Shaik Khajawali",principalNo:"7416917386",branchDirector:"Mohd Suhail Ali",branchDirectorNo:"9032014522"},
+
+{branch:"MS Junior College - Charminar Girls",category:"Junior College",accountantName:"Amtul Nafees",accountantNo:"9885912731",principalName:"Syeda Romana",principalNo:"9121001422",branchDirector:"Ahmed Abdul Wasay",branchDirectorNo:"9030045322"},
+
+{branch:"MS Junior College - Hussaini Alam",category:"Junior College",accountantName:"Irfan bin Mahmood",accountantNo:"8179709756",principalName:"Syed Abdul Hai",principalNo:"9121001422",branchDirector:"Ahmed Abdul Wasay",branchDirectorNo:"9030045322"},
+
+{branch:"MS Junior College - Malakpet Boys",category:"Junior College",accountantName:"Hamid Ali Masood",accountantNo:"7036786517",principalName:"Ateeq Ahmed",principalNo:"9246564122",branchDirector:"Ahmed Abdul Wasay",branchDirectorNo:"9030045322"},
+
+{branch:"MS Junior College - Malakpet Girls",category:"Junior College",accountantName:"Mohammed Sohail",accountantNo:"9885686798",principalName:"Masarath Jahan",principalNo:"8977015622",branchDirector:"Shahida Sultana",branchDirectorNo:"9248001422"},
+
+{branch:"MS Junior College - Masabtank Boys",category:"Junior College",accountantName:"Merajuddin Ahmed",accountantNo:"9949058940",principalName:"Asghar Hussain",principalNo:"9246563622",branchDirector:"Shahida Sultana",branchDirectorNo:"9248001422"},
+
+{branch:"MS Junior College - Mehdipatnam Girls",category:"Junior College",accountantName:"Shaik Umer Ahmed",accountantNo:"9581563295",principalName:"Amena Khatoon",principalNo:"8977012622",branchDirector:"Anjum Sultana",branchDirectorNo:"7702890822"},
+
+{branch:"MS Junior College - Rajendranagar Girls",category:"Junior College",accountantName:"Syeda Sadia",accountantNo:"9390584030",principalName:"Sameera Farheen",principalNo:"9246571522",branchDirector:"Sarah Yasmeen",branchDirectorNo:"9246210722"},
+
+{branch:"MS Junior College - Tolichowki Girls",category:"Junior College",accountantName:"Syed Hashim Uddin Hussaini",accountantNo:"7842743830",principalName:"Naseem Sultana",principalNo:"9573744822",branchDirector:"Mohammed Owais Khan",branchDirectorNo:"9150330522"},
+
+{branch:"MSEC - Vijaya Nagar Colony Boys",category:"Junior College",accountantName:"Mohd Altaf Habeeb",accountantNo:"7981338720",principalName:"Zia Ullah Ahmed Iqbal",principalNo:"9248000322",branchDirector:"Mohammed Ghousuddin",branchDirectorNo:"9248001822"},
+
+{branch:"MSEC - Malakpet IOE",category:"Junior College",accountantName:"Pooja Badge",accountantNo:"9398327979",principalName:"Mohammed Abdul Basith",principalNo:"9248001422",branchDirector:"Shahida Sultana",branchDirectorNo:"9248001422"},
+
+{branch:"MSEC - Mehdipatnam IOE",category:"Junior College",accountantName:"Shaik Irfan",accountantNo:"9182016578",principalName:"Shahida Sultana",principalNo:"9248004722",branchDirector:"Mohd Suhail Ali",branchDirectorNo:"9032014522"}
+
+,
+
+{branch:"Hifz Academy - Santosh Nagar",category:"Hifz Academy",principalName:"Mohammad Abid Zaheer",principalNo:"9059915022",branchDirector:"Syed Muhammad Nayeem",branchDirectorNo:"9573210311"},
+
+{branch:"Hifz Academy - Vijay Nagar Colony",category:"Hifz Academy",principalName:"Syed Irfan Rashidi",principalNo:"8247016565",branchDirector:"Syed Muhammad Nayeem",branchDirectorNo:"9573210311"},
+
+{branch:"Hifz Academy - Charminar Boys",category:"Hifz Academy",principalName:"Md Sultan Qasmi",principalNo:"6302608382",branchDirector:"Syed Muhammad Nayeem",branchDirectorNo:"9573210311"},
+
+{branch:"Hifz Academy - Murad Nagar Girls",category:"Hifz Academy",principalName:"Md Hamid Ali Qasmi",principalNo:"9059884522",branchDirector:"Syed Muhammad Nayeem",branchDirectorNo:"9573210311"},
+
+{branch:"Hifz Academy - Tolichowki Boys",category:"Hifz Academy",principalName:"Md kaleemuddin Qasmi",principalNo:"7416665722",branchDirector:"Syed Muhammad Nayeem",branchDirectorNo:"9573210311"},
+
+{branch:"Hifz Academy - Rajendranagar",category:"Hifz Academy",principalName:"Shaik Khaleel",principalNo:"9502695707",branchDirector:"Syed Muhammad Nayeem",branchDirectorNo:"9573210311"},
+
+{branch:"MS Hifz Academy, Old Delhi",category:"Hifz Academy",principalName:"Mufti Mohd Arshad",principalNo:"8977013622",branchDirector:"MK Nizamuddin",branchDirectorNo:"9248003022"},
+
+{branch:"MS Hifz Academy, Zakir Nagar",category:"Hifz Academy",principalName:"Mufti Mohd Arshad",principalNo:"8977013622",branchDirector:"MK Nizamuddin",branchDirectorNo:"9248003022"},
+
+{branch:"MS Hifz Academy, Mauipur",category:"Hifz Academy",principalName:"Mufti Mohd Arshad",principalNo:"8977013622",branchDirector:"MK Nizamuddin",branchDirectorNo:"9248003022"}
+
+,
+
+{branch:"MS Creative School - Yamuna Vihar",category:"School",accountantName:"Kishwar Anjum",accountantNo:"7702873622",principalName:"Bilal Alauddin",principalNo:"9891660521",branchDirector:"MK Nizamuddin",branchDirectorNo:"9248003022"},
+
+{branch:"MS Creative School - Zakir Nagar",category:"School",accountantName:"Nabeela Khan",accountantNo:"7702856722",principalName:"Bilal Alauddin",principalNo:"9891660521",branchDirector:"MK Nizamuddin",branchDirectorNo:"9248003022"},
+
+{branch:"MS Creative School - Old Delhi",category:"School",accountantName:"Farzana Begum",accountantNo:"7702920722",principalName:"Bilal Alauddin",principalNo:"9891660521",branchDirector:"MK Nizamuddin",branchDirectorNo:"9248003022"},
+
+{branch:"MS Creative School - Mira Road",category:"School",accountantName:"Shaikh Nuzhat",accountantNo:"9820639222",principalName:"Zafar Ahmed",principalNo:"9891660521",branchDirector:"MK Nizamuddin",branchDirectorNo:"9248003022"},
+
+{branch:"MS Creative School - Mumbra",category:"School",accountantName:"Khan Farhat Younus",accountantNo:"7702847022",principalName:"Zafar Ahmed",principalNo:"9891660521",branchDirector:"MK Nizamuddin",branchDirectorNo:"9248003022"},
+
+{branch:"MS Foundation Kids - Ittikharabad",category:"School",accountantName:"Brain Incharge-Arshiya Khan",accountantNo:"7905120710",principalName:"Mohd Shamsher Alam",principalNo:"9696486211",branchDirector:"MK Nizamuddin",branchDirectorNo:"9248003022"},
+
+{branch:"MS International School Chamganj",category:"School",accountantName:"Shafiqua Rahman",accountantNo:"9897999423",principalName:"Mohd Shamsher Alam",principalNo:"9696486211",branchDirector:"MK Nizamuddin",branchDirectorNo:"9248003022"},
+
+{branch:"MS Super International School",category:"School",accountantName:"Nighat Khan",accountantNo:"9889467115",principalName:"Mohd Shamsher Alam",principalNo:"9696486211",branchDirector:"MK Nizamuddin",branchDirectorNo:"9248003022"},
+
+{branch:"MS Foundation School - Jajmau",category:"School",accountantName:"Tashmina Firoz",accountantNo:"8172979145",principalName:"Mohd Shamsher Alam",principalNo:"9696486211",branchDirector:"MK Nizamuddin",branchDirectorNo:"9248003022"},
+
+{branch:"MS International School Lal Bangla",category:"School",accountantName:"Principal Not Available",accountantNo:"",principalName:"Mohd Shamsher Alam",principalNo:"9696486211",branchDirector:"MK Nizamuddin",branchDirectorNo:"9248003022"}
 
 ];
 
 
 // RENDER CARDS
 
+let activeCategory = "School";
+
+function getBranchCategory(item) {
+
+    if (item.category) {
+        return item.category;
+    }
+
+    if (item.branch.includes("Junior College")) {
+        return "Junior College";
+    }
+
+    if (item.branch.includes("Degree College")) {
+        return "Degree College";
+    }
+
+    if (item.branch.includes("Hifz Academy")) {
+        return "Hifz Academy";
+    }
+
+    return "School";
+
+}
+
 function formatAccountantValue(value) {
 
     return Array.isArray(value)
         ? value.join(", ")
         : value || "Not Available";
+
+}
+
+function getPrimaryPhoneNumber(value) {
+
+    return Array.isArray(value)
+        ? value[0]
+        : value;
+
+}
+
+function createDetailRow(designation, name, phoneNumber, mergeNameAndPhone) {
+
+    const row = document.createElement("tr");
+
+    [designation, name, phoneNumber].forEach((value, index) => {
+        const cell = document.createElement("td");
+        cell.textContent =
+            mergeNameAndPhone && index === 1
+                ? phoneNumber
+                : value;
+
+        if (mergeNameAndPhone && index === 1) {
+            cell.colSpan = 2;
+            cell.style.fontWeight = "bold";
+        }
+
+        if (!mergeNameAndPhone || index !== 2) {
+            row.appendChild(cell);
+        }
+    });
+
+    return row;
 
 }
 
@@ -406,9 +635,13 @@ function renderCards(data) {
 
     container.innerHTML = "";
 
+    const categoryCount = directory.filter(item =>
+        getBranchCategory(item) === activeCategory
+    ).length;
+
     document.getElementById("resultsInfo").textContent =
         "Showing " + data.length +
-        " of " + directory.length + " branches";
+        " of " + categoryCount + " branches";
 
     if (data.length === 0) {
 
@@ -420,17 +653,36 @@ function renderCards(data) {
 
     data.forEach(item => {
 
-        const counsellorButton = item.counsellorNo
+        const contactName =
+            item.branchDirector || item.counsellor || "Not Available";
+
+        const contactNumber =
+            item.branchDirectorNo || item.counsellorNo || "Not Available";
+
+        const contactDesignation =
+            item.branchDirector ? "Branch Director" : "Counsellor";
+
+        const contactButton = item.branchDirectorNo || item.counsellorNo
             ? `<a class="call-btn"
-                 href="tel:${item.counsellorNo}">
-                 Call Counsellor
+                 href="tel:${contactNumber}">
+                 ${contactDesignation}
                </a>`
             : "";
 
         const principalButton = item.principalNo
             ? `<a class="call-btn principal"
                  href="tel:${item.principalNo}">
-                 Call Principal
+                 Principal
+               </a>`
+            : "";
+
+        const accountantPhoneNumber =
+            getPrimaryPhoneNumber(item.accountantNo);
+
+        const accountantButton = accountantPhoneNumber
+            ? `<a class="call-btn accountant"
+                 href="tel:${accountantPhoneNumber}">
+                 Accountant
                </a>`
             : "";
 
@@ -441,86 +693,69 @@ function renderCards(data) {
         const heading = document.createElement("h3");
         heading.textContent = item.branch;
 
-        const counsellor = document.createElement("div");
-        counsellor.className = "detail";
-        counsellor.innerHTML = "<strong>Counsellor:</strong> ";
+        const table = document.createElement("table");
+        table.className = "details-table";
 
-        const counsellorName = document.createTextNode(
-            item.counsellor || "Not Available"
-        );
+        const tableHead = document.createElement("thead");
+        const headerRow = document.createElement("tr");
 
-        counsellor.appendChild(counsellorName);
+        ["Contact of", "Name", "Phone No."].forEach(label => {
+            const headingCell = document.createElement("th");
+            headingCell.textContent = label;
+            headerRow.appendChild(headingCell);
+        });
 
-        const counsellorNumber = document.createElement("div");
-        counsellorNumber.className = "detail";
-        counsellorNumber.innerHTML =
-            "<strong>Counsellor Number:</strong> ";
+        tableHead.appendChild(headerRow);
+        table.appendChild(tableHead);
 
-        counsellorNumber.appendChild(
-            document.createTextNode(
-                item.counsellorNo || "Not Available"
+        const tableBody = document.createElement("tbody");
+
+        tableBody.appendChild(
+            createDetailRow(
+                contactDesignation,
+                contactName,
+                contactNumber
             )
         );
 
-        const principalNumber = document.createElement("div");
-        principalNumber.className = "detail";
-        principalNumber.innerHTML =
-            "<strong>Principal Number:</strong> ";
-
-        principalNumber.appendChild(
-            document.createTextNode(
-                item.principalNo || "Not Available"
-            )
-        );
-
-        const accountantName = document.createElement("div");
-        accountantName.className = "detail";
-        accountantName.innerHTML =
-            "<strong>Accountant Name:</strong> ";
-
-        accountantName.appendChild(
-            document.createTextNode(
-                formatAccountantValue(item.accountantName)
-            )
-        );
-
-        const accountantNumber = document.createElement("div");
-        accountantNumber.className = "detail";
-        accountantNumber.innerHTML =
-            "<strong>Accountant Number:</strong> ";
-
-        accountantNumber.appendChild(
-            document.createTextNode(
+        tableBody.appendChild(
+            createDetailRow(
+                "Accountant",
+                formatAccountantValue(item.accountantName),
                 formatAccountantValue(item.accountantNo)
             )
         );
 
-        const landlineNumber = item.landlineNo
-            ? document.createElement("div")
-            : null;
+        tableBody.appendChild(
+            createDetailRow(
+                "Principal",
+                item.principalName || "",
+                item.principalNo || "Not Available"
+            )
+        );
 
-        if (landlineNumber) {
-            landlineNumber.className = "detail";
-            landlineNumber.innerHTML = "<strong>Landline:</strong> ";
-            landlineNumber.appendChild(
-                document.createTextNode(item.landlineNo.join(", "))
+        if (item.landlineNo) {
+            tableBody.appendChild(
+                createDetailRow(
+                    "Landline",
+                    "",
+                    item.landlineNo.join(", "),
+                    true
+                )
             );
         }
+
+        table.appendChild(tableBody);
 
         const buttons = document.createElement("div");
         buttons.className = "button-group";
         buttons.innerHTML =
-            counsellorButton + principalButton;
+            contactButton +
+            principalButton +
+            accountantButton;
 
         card.appendChild(heading);
-        card.appendChild(counsellor);
-        card.appendChild(counsellorNumber);
-        card.appendChild(principalNumber);
-        card.appendChild(accountantName);
-        card.appendChild(accountantNumber);
-        if (landlineNumber) {
-            card.appendChild(landlineNumber);
-        }
+        card.appendChild(table);
         card.appendChild(buttons);
 
         container.appendChild(card);
@@ -542,25 +777,33 @@ function searchDirectory() {
 
     let filtered = directory.filter(item =>
 
-        item.branch.toLowerCase().includes(value) ||
+        getBranchCategory(item) === activeCategory &&
 
-        item.counsellor.toLowerCase().includes(value) ||
+        (
+            item.branch.toLowerCase().includes(value) ||
 
-        item.counsellorNo.includes(value) ||
+            (item.counsellor || "").toLowerCase().includes(value) ||
 
-        item.principalNo.includes(value) ||
+            (item.branchDirector || "").toLowerCase().includes(value) ||
 
-        (Array.isArray(item.accountantName)
-            ? item.accountantName
-            : [item.accountantName || ""])
-            .some(name => name.toLowerCase().includes(value)) ||
+            (item.counsellorNo || item.branchDirectorNo || "").includes(value) ||
 
-        (Array.isArray(item.accountantNo)
-            ? item.accountantNo
-            : [item.accountantNo || ""])
-            .some(number => number.includes(value)) ||
+            (item.principalName || "").toLowerCase().includes(value) ||
 
-        (item.landlineNo || []).some(number => number.includes(value))
+            (item.principalNo || "").includes(value) ||
+
+            (Array.isArray(item.accountantName)
+                ? item.accountantName
+                : [item.accountantName || ""])
+                .some(name => name.toLowerCase().includes(value)) ||
+
+            (Array.isArray(item.accountantNo)
+                ? item.accountantNo
+                : [item.accountantNo || ""])
+                .some(number => number.includes(value)) ||
+
+            (item.landlineNo || []).some(number => number.includes(value))
+        )
 
     );
 
@@ -568,10 +811,24 @@ function searchDirectory() {
 
 }
 
+function switchTab(category) {
+
+    activeCategory = category;
+
+    document.querySelectorAll(".directory-tab").forEach(tab => {
+        const isActive = tab.textContent.trim() === category;
+        tab.classList.toggle("active", isActive);
+        tab.setAttribute("aria-selected", isActive);
+    });
+
+    searchDirectory();
+
+}
+
 
 // INITIAL DISPLAY
 
-renderCards(directory);
+switchTab("School");
 
 </script>
 
