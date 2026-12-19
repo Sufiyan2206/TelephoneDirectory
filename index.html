@@ -160,6 +160,143 @@ body {
     margin-bottom: 15px;
     padding-bottom: 10px;
     border-bottom: 2px solid #e5edf7;
+    padding-right: 42px;
+}
+
+.branch-card-header {
+    position: relative;
+}
+
+.edit-btn {
+    position: absolute;
+    right: 0;
+    top: -4px;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #004080;
+    border-radius: 50%;
+    background: #fff;
+    color: #004080;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.edit-btn:hover,
+.edit-btn:focus-visible {
+    background: #004080;
+    color: #fff;
+    outline: none;
+}
+
+.edit-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 32, 64, 0.55);
+}
+
+.edit-modal.open {
+    display: flex;
+}
+
+.edit-modal-content {
+    width: min(620px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.edit-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid #dce5f0;
+}
+
+.edit-modal-header h2 {
+    color: #004080;
+    font-size: 20px;
+}
+
+.close-modal-btn {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: #eef3f8;
+    color: #333;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.edit-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 20px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-field label {
+    color: #004080;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.form-field input,
+.form-field select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #bfcce0;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+    border-color: #004080;
+    outline: 2px solid rgba(0, 64, 128, 0.12);
+}
+
+.edit-modal-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.modal-action-btn {
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: #004080;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.modal-action-btn.secondary {
+    background: #6b7785;
 }
 
 .details-table {
@@ -334,6 +471,10 @@ body {
         padding: 15px;
     }
 
+    .edit-form {
+        grid-template-columns: 1fr;
+    }
+
 }
 
 </style>
@@ -420,11 +561,98 @@ body {
 
 </div>
 
+<div class="edit-modal" id="editModal" role="dialog"
+     aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="edit-modal-content">
+        <div class="edit-modal-header">
+            <h2 id="editModalTitle">Edit Branch</h2>
+            <button type="button" class="close-modal-btn"
+                    aria-label="Close edit form"
+                    onclick="closeEditModal()">&times;</button>
+        </div>
+
+        <form class="edit-form" id="editBranchForm"
+              onsubmit="saveBranchEdit(event)">
+            <div class="form-field full-width">
+                <label for="editBranchName">Branch Name</label>
+                <input type="text" id="editBranchName" required>
+            </div>
+
+            <div class="form-field">
+                <label for="editCategory">Category</label>
+                <select id="editCategory">
+                    <option value="School">School</option>
+                    <option value="Junior College">Junior College</option>
+                    <option value="Degree College">Degree College</option>
+                    <option value="Hifz Academy">Hifz Academy</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="editContactName">Contact Name</label>
+                <input type="text" id="editContactName">
+            </div>
+
+            <div class="form-field">
+                <label for="editContactNo">Contact Phone</label>
+                <input type="text" id="editContactNo">
+            </div>
+
+            <div class="form-field">
+                <label for="editPrincipalName">Principal Name</label>
+                <input type="text" id="editPrincipalName">
+            </div>
+
+            <div class="form-field">
+                <label for="editPrincipalNo">Principal Phone</label>
+                <input type="text" id="editPrincipalNo">
+            </div>
+
+            <div class="form-field">
+                <label for="editAccountantName">Accountant Name(s)</label>
+                <input type="text" id="editAccountantName">
+            </div>
+
+            <div class="form-field">
+                <label for="editAccountantNo">Accountant Phone(s)</label>
+                <input type="text" id="editAccountantNo">
+            </div>
+
+            <div class="form-field full-width">
+                <label for="editLandlineNo">Landline Number(s)</label>
+                <input type="text" id="editLandlineNo"
+                       placeholder="Separate multiple numbers with commas">
+            </div>
+
+            <div class="edit-modal-actions">
+                <button type="button"
+                        class="modal-action-btn secondary"
+                        onclick="closeEditModal()">Cancel</button>
+                <button type="submit"
+                        class="modal-action-btn">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <script>
 
 // DIRECTORY DATA
 
-const directory = [
+const STORAGE_KEY = "telephoneDirectoryBranches";
+
+function loadDirectory() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return Array.isArray(saved) ? saved : null;
+    } catch (error) {
+        return null;
+    }
+}
+
+const savedDirectory = loadDirectory();
+
+const defaultDirectory = [
 
 {branch:"MS Creative School Charminar Boys",counsellor:"Asma Fatima",counsellorNo:"7075193822",principalName:"Abida Unnisa Begum",principalNo:"7780792202",landlineNo:["24567730","29305644","29305622"],accountantName:"Shaik Mahboob",accountantNo:"8686371960"},
 
@@ -549,8 +777,9 @@ const directory = [
 
 {branch:"MS Super International School",category:"School",accountantName:"",accountantNo:"",principalName:"Nighat Khan",principalNo:"9889467115",branchDirector:"MK Nizamuddin",branchDirectorNo:"9248003022"},
 
-
 ];
+
+const directory = savedDirectory || defaultDirectory;
 
 
 // RENDER CARDS
@@ -685,8 +914,24 @@ function renderCards(data) {
 
         card.className = "branch-card";
 
+        const cardHeader = document.createElement("div");
+        cardHeader.className = "branch-card-header";
+
         const heading = document.createElement("h3");
         heading.textContent = item.branch;
+
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.className = "edit-btn";
+        editButton.setAttribute("aria-label", "Edit " + item.branch);
+        editButton.title = "Edit branch";
+        editButton.innerHTML =
+            '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">' +
+            '<path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.42l-2.33-2.33a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.83-1.83z"></path></svg>';
+        editButton.addEventListener("click", () => openEditModal(item));
+
+        cardHeader.appendChild(heading);
+        cardHeader.appendChild(editButton);
 
         const table = document.createElement("table");
         table.className = "details-table";
@@ -751,10 +996,10 @@ function renderCards(data) {
 
         table.appendChild(tableBody);
 
-        card.appendChild(heading);
+        card.appendChild(cardHeader);
         card.appendChild(table);
 
-        if (!["Hifz Academy", "Junior College"].includes(activeCategory)) {
+        if (!["Hifz Academy", "Junior College", "Degree College", "School"].includes(activeCategory)) {
             const buttons = document.createElement("div");
             buttons.className = "button-group";
             buttons.innerHTML =
@@ -772,6 +1017,150 @@ function renderCards(data) {
     });
 
 }
+
+let editingBranchIndex = -1;
+
+function valueAsText(value) {
+    return Array.isArray(value) ? value.join(", ") : value || "";
+}
+
+function openEditModal(item) {
+    const email = prompt("Enter your authorized email ID:");
+
+    if (!email) {
+        return;
+    }
+
+    const normalizedEmail = email.trim().toLowerCase();
+    const authorizedEmails = [
+        "asfiya10@mseducation.academy",
+        "sufiyan@mseducation.academy"
+    ];
+
+    if (!authorizedEmails.includes(normalizedEmail)) {
+        alert("Not authorized to edit");
+        return;
+    }
+
+    editingBranchIndex = directory.indexOf(item);
+    if (editingBranchIndex === -1) {
+        return;
+    }
+
+    document.getElementById("editModalTitle").textContent =
+        "Edit " + item.branch;
+    document.getElementById("editBranchName").value = item.branch || "";
+    document.getElementById("editCategory").value =
+        item.category || getBranchCategory(item);
+    document.getElementById("editContactName").value =
+        item.branchDirector || item.counsellor || "";
+    document.getElementById("editContactNo").value =
+        item.branchDirectorNo || item.counsellorNo || "";
+    document.getElementById("editPrincipalName").value =
+        valueAsText(item.principalName);
+    document.getElementById("editPrincipalNo").value =
+        valueAsText(item.principalNo);
+    document.getElementById("editAccountantName").value =
+        valueAsText(item.accountantName);
+    document.getElementById("editAccountantNo").value =
+        valueAsText(item.accountantNo);
+    document.getElementById("editLandlineNo").value =
+        valueAsText(item.landlineNo);
+
+    document.getElementById("editModal").classList.add("open");
+    document.getElementById("editBranchName").focus();
+}
+
+function closeEditModal() {
+    document.getElementById("editModal").classList.remove("open");
+    editingBranchIndex = -1;
+}
+
+function parseEditedList(value) {
+    const items = value
+        .split(",")
+        .map(entry => entry.trim())
+        .filter(Boolean);
+
+    return items.length > 1 ? items : (items[0] || "");
+}
+
+function saveBranchEdit(event) {
+    event.preventDefault();
+
+    if (editingBranchIndex < 0) {
+        return;
+    }
+
+    const item = directory[editingBranchIndex];
+    const category = document.getElementById("editCategory").value;
+    const contactName =
+        document.getElementById("editContactName").value.trim();
+    const contactNo =
+        document.getElementById("editContactNo").value.trim();
+    const usesBranchDirector =
+        Boolean(item.branchDirector) ||
+        ["Degree College", "Junior College", "Hifz Academy"]
+            .includes(category);
+
+    item.branch =
+        document.getElementById("editBranchName").value.trim();
+    item.category = category;
+    item.principalName =
+        document.getElementById("editPrincipalName").value.trim();
+
+    const principalNo =
+        document.getElementById("editPrincipalNo").value.trim();
+    item.principalNo = parseEditedList(principalNo);
+
+    const accountantName =
+        document.getElementById("editAccountantName").value.trim();
+    item.accountantName = parseEditedList(accountantName);
+
+    const accountantNo =
+        document.getElementById("editAccountantNo").value.trim();
+    item.accountantNo = parseEditedList(accountantNo);
+
+    const landlineNo =
+        document.getElementById("editLandlineNo").value.trim();
+    const landlineList = parseEditedList(landlineNo);
+    if (Array.isArray(landlineList)) {
+        item.landlineNo = landlineList;
+    } else if (landlineList) {
+        item.landlineNo = [landlineList];
+    } else {
+        delete item.landlineNo;
+    }
+
+    delete item.branchDirector;
+    delete item.branchDirectorNo;
+    delete item.counsellor;
+    delete item.counsellorNo;
+
+    if (usesBranchDirector) {
+        item.branchDirector = contactName;
+        item.branchDirectorNo = contactNo;
+    } else {
+        item.counsellor = contactName;
+        item.counsellorNo = contactNo;
+    }
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(directory));
+    closeEditModal();
+    switchTab(category);
+}
+
+document.getElementById("editModal").addEventListener("click", event => {
+    if (event.target.id === "editModal") {
+        closeEditModal();
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeEditModal();
+    }
+});
 
 
 // SEARCH DIRECTORY
