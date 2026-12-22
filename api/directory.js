@@ -1,22 +1,18 @@
-import fs from "node:fs/promises";
-import path from "node:path";
+const fs = require("node:fs/promises");
+const path = require("node:path");
 
-const DIRECTORY_PATH = "directory.json";
+const FILE_PATH = "directory.json";
 
-function getGitHubConfig() {
+function getConfig() {
     const token = process.env.GITHUB_TOKEN;
     const repository =
         process.env.GITHUB_REPOSITORY ||
-        (process.env.GITHUB_OWNER && process.env.GITHUB_REPO
-            ? `${process.env.GITHUB_OWNER}/${process.env.GITHUB_REPO}`
+        (process.env.VERCEL_GIT_REPO_OWNER && process.env.VERCEL_GIT_REPO_SLUG
+            ? `${process.env.VERCEL_GIT_REPO_OWNER}/${process.env.VERCEL_GIT_REPO_SLUG}`
             : "");
-
-    if (!token || !repository) {
-        return null;
-    }
-
     const [owner, repo] = repository.split("/");
-    if (!owner || !repo) {
+
+    if (!token || !owner || !repo) {
         return null;
     }
 
@@ -28,20 +24,10 @@ function getGitHubConfig() {
     };
 }
 
-async function readLocalDirectory() {
-    const filePath = path.join(process.cwd(), DIRECTORY_PATH);
-    return JSON.parse(await fs.readFile(filePath, "utf8"));
-}
-
-async function writeLocalDirectory(directory) {
-    const filePath = path.join(process.cwd(), DIRECTORY_PATH);
-    await fs.writeFile(filePath, `${JSON.stringify(directory, null, 2)}\n`, "utf8");
-}
-
-async function readGitHubDirectory(config) {
+async function readFile(config) {
     const url =
         `https://api.github.com/repos/${config.owner}/${config.repo}/contents/` +
-        `${DIRECTORY_PATH}?ref=${encodeURIComponent(config.branch)}`;
+        `${FILE_PATH}?ref=${encodeURIComponent(config.branch)}`;
 
     const response = await fetch(url, {
         headers: {
@@ -52,48 +38,33 @@ async function readGitHubDirectory(config) {
         cache: "no-store"
     });
 
-    if (response.status === 404) {
-        throw new Error("directory.json was not found in the GitHub repository");
-    }
     if (!response.ok) {
-        throw new Error(`Could not read directory.json from GitHub (${response.status})`);
+        throw new Error(`Could not read directory.json (${response.status})`);
     }
 
     const file = await response.json();
-    const json = Buffer.from(file.content, "base64").toString("utf8");
-    return JSON.parse(json);
+    return {
+        data: JSON.parse(Buffer.from(file.content, "base64").toString("utf8")),
+        sha: file.sha
+    };
 }
 
-async function writeGitHubDirectory(config, directory) {
+async function readLocalFile() {
+    const file = await fs.readFile(path.join(process.cwd(), FILE_PATH), "utf8");
+    return { data: JSON.parse(file), sha: null };
+}
+
+async function writeFile(config, directory) {
+    const current = await readFile(config);
     const url =
         `https://api.github.com/repos/${config.owner}/${config.repo}/contents/` +
-        DIRECTORY_PATH;
-
-    const currentResponse = await fetch(
-        `${url}?ref=${encodeURIComponent(config.branch)}`,
-        {
-            headers: {
-                Authorization: `Bearer ${config.token}`,
-                Accept: "application/vnd.github+json",
-                "X-GitHub-Api-Version": "2022-11-28"
-            },
-            cache: "no-store"
-        }
-    );
-
-    if (!currentResponse.ok) {
-        throw new Error(
-            `Could not locate directory.json on GitHub (${currentResponse.status})`
-        );
-    }
-
-    const currentFile = await currentResponse.json();
+        FILE_PATH;
     const content = Buffer.from(
         `${JSON.stringify(directory, null, 2)}\n`,
         "utf8"
     ).toString("base64");
 
-    const updateResponse = await fetch(url, {
+    const response = await fetch(url, {
         method: "PUT",
         headers: {
             Authorization: `Bearer ${config.token}`,
@@ -104,46 +75,46 @@ async function writeGitHubDirectory(config, directory) {
         body: JSON.stringify({
             message: "Update telephone directory",
             content,
-            sha: currentFile.sha,
+            sha: current.sha,
             branch: config.branch
         })
     });
 
-    if (!updateResponse.ok) {
-        const details = await updateResponse.text();
+    if (!response.ok) {
+        const details = await response.text();
         throw new Error(
-            `Could not update directory.json on GitHub (${updateResponse.status}): ${details}`
+            `Could not update directory.json (${response.status}): ${details}`
         );
     }
 }
 
-export default async function handler(request, response) {
+module.exports = async function handler(request, response) {
     try {
+        const config = getConfig();
+
         if (request.method === "GET") {
-            const config = getGitHubConfig();
-            const directory = config
-                ? await readGitHubDirectory(config)
-                : await readLocalDirectory();
-            return response.status(200).json(directory);
+            const result = config ? await readFile(config) : await readLocalFile();
+            return response.status(200).json(result.data);
         }
 
         if (request.method === "PUT") {
+            if (!config) {
+                return response.status(503).json({
+                    error: "GITHUB_TOKEN is missing. Add it to Vercel and redeploy."
+                });
+            }
+
             let directory = request.body;
             if (typeof directory === "string") {
                 directory = JSON.parse(directory);
             }
-
             if (!Array.isArray(directory)) {
-                return response.status(400).json({ error: "Directory must be an array" });
+                return response.status(400).json({
+                    error: "directory.json must contain an array"
+                });
             }
 
-            const config = getGitHubConfig();
-            if (config) {
-                await writeGitHubDirectory(config, directory);
-            } else {
-                await writeLocalDirectory(directory);
-            }
-
+            await writeFile(config, directory);
             return response.status(200).json({ ok: true });
         }
 
@@ -155,4 +126,4 @@ export default async function handler(request, response) {
             error: error instanceof Error ? error.message : "Directory API failed"
         });
     }
-}
+};
