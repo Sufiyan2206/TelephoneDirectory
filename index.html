@@ -1202,7 +1202,7 @@ async function saveBranchEdit(event) {
         closeEditModal();
         switchTab(category);
         console.error("Could not save to shared directory:", error);
-        alert("The change was kept in this browser, but could not be saved for everyone. Please check the Vercel setup.");
+        alert("The change was kept in this browser, but could not be saved to the shared JSON database. Please check the GitHub and Vercel setup.");
     }
 }
 

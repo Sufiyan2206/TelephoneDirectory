@@ -3,13 +3,14 @@ Telephone Directory of MS Branches
 
 ## Shared edits on Vercel
 
-Edits are stored in Vercel Blob so they are visible to every visitor.
+Edits are stored in the `directory.json` file and are visible to every visitor.
 
-1. Connect this repository/folder to Vercel.
-2. In the Vercel project, open **Storage** and create a Blob store.
-3. Connect the Blob store to the project. Vercel will add the required
-   `BLOB_READ_WRITE_TOKEN` environment variable.
-4. Redeploy the project.
+1. Commit `directory.json` to the repository.
+2. In Vercel, add these environment variables:
+   - `GITHUB_TOKEN`: a GitHub fine-grained personal access token with read/write access to `directory.json`
+   - `GITHUB_REPOSITORY`: for example `owner/telephone-directory`
+   - `GITHUB_BRANCH`: usually `main`
+3. Redeploy the project.
 
 Until the shared directory is saved for the first time, the page uses the
 directory data in `index.html`. Local browser storage is used only as a cache.
