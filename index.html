@@ -779,7 +779,54 @@ const defaultDirectory = [
 
 ];
 
-const directory = savedDirectory || defaultDirectory;
+let directory = savedDirectory || defaultDirectory;
+let sharedDirectoryLoadStarted = false;
+
+async function loadSharedDirectory() {
+    if (sharedDirectoryLoadStarted) {
+        return;
+    }
+
+    sharedDirectoryLoadStarted = true;
+
+    try {
+        const response = await fetch("/api/directory", {
+            headers: { "Accept": "application/json" },
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            if (response.status !== 404) {
+                throw new Error("Could not load shared directory");
+            }
+            return;
+        }
+
+        const sharedDirectory = await response.json();
+        if (!Array.isArray(sharedDirectory)) {
+            throw new Error("Invalid shared directory data");
+        }
+
+        directory = sharedDirectory;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(directory));
+        switchTab(activeCategory);
+    } catch (error) {
+        console.error("Shared directory unavailable:", error);
+    }
+}
+
+async function saveSharedDirectory() {
+    const response = await fetch("/api/directory", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(directory)
+    });
+
+    if (!response.ok) {
+        const message = await response.text();
+        throw new Error(message || "Could not save shared directory");
+    }
+}
 
 
 // RENDER CARDS
@@ -1085,7 +1132,7 @@ function parseEditedList(value) {
     return items.length > 1 ? items : (items[0] || "");
 }
 
-function saveBranchEdit(event) {
+async function saveBranchEdit(event) {
     event.preventDefault();
 
     if (editingBranchIndex < 0) {
@@ -1146,8 +1193,17 @@ function saveBranchEdit(event) {
     }
 
     localStorage.setItem(STORAGE_KEY, JSON.stringify(directory));
-    closeEditModal();
-    switchTab(category);
+
+    try {
+        await saveSharedDirectory();
+        closeEditModal();
+        switchTab(category);
+    } catch (error) {
+        closeEditModal();
+        switchTab(category);
+        console.error("Could not save to shared directory:", error);
+        alert("The change was kept in this browser, but could not be saved for everyone. Please check the Vercel setup.");
+    }
 }
 
 document.getElementById("editModal").addEventListener("click", event => {
@@ -1229,6 +1285,7 @@ function switchTab(category) {
 // INITIAL DISPLAY
 
 switchTab("School");
+loadSharedDirectory();
 
 </script>
 
