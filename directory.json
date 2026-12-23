@@ -1,8 +1,6 @@
 [
   {
     "branch": "MS Creative School Charminar Boys",
-    "counsellor": "Asma Fatima",
-    "counsellorNo": "7075193822",
     "principalName": "Abida Unnisa Begum",
     "principalNo": "7780792202",
     "landlineNo": [
@@ -10,8 +8,11 @@
       "29305644",
       "29305622"
     ],
-    "accountantName": "Shaik Mahboob",
-    "accountantNo": "8686371960"
+    "accountantName": "Shaik Mahboob sir",
+    "accountantNo": "8686371960",
+    "category": "School",
+    "counsellor": "Asma Fatima",
+    "counsellorNo": "7075193822"
   },
   {
     "branch": "MS Creative School Charminar Girls",
