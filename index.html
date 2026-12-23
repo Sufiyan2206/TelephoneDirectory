@@ -639,19 +639,6 @@ body {
 
 // DIRECTORY DATA
 
-const STORAGE_KEY = "telephoneDirectoryBranches";
-
-function loadDirectory() {
-    try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return Array.isArray(saved) ? saved : null;
-    } catch (error) {
-        return null;
-    }
-}
-
-const savedDirectory = loadDirectory();
-
 const defaultDirectory = [
 
 {branch:"MS Creative School Charminar Boys",counsellor:"Asma Fatima",counsellorNo:"7075193822",principalName:"Abida Unnisa Begum",principalNo:"7780792202",landlineNo:["24567730","29305644","29305622"],accountantName:"Shaik Mahboob",accountantNo:"8686371960"},
@@ -779,7 +766,38 @@ const defaultDirectory = [
 
 ];
 
-const directory = savedDirectory || defaultDirectory;
+let directory = defaultDirectory;
+let editingAuthorizedEmail = "";
+
+async function loadSharedDirectory() {
+    try {
+        const response = await fetch("/api/directory", { cache: "no-store" });
+        if (response.ok) {
+            const data = await response.json();
+            if (Array.isArray(data)) {
+                directory = data;
+            }
+        }
+    } catch (error) {
+        // Fall back to the checked-in JSON when the API is unavailable locally.
+    }
+
+    if (directory === defaultDirectory) {
+        try {
+            const response = await fetch("directory.json", { cache: "no-store" });
+            if (response.ok) {
+                const data = await response.json();
+                if (Array.isArray(data)) {
+                    directory = data;
+                }
+            }
+        } catch (error) {
+            // The original in-page data remains available as a final fallback.
+        }
+    }
+
+    switchTab(activeCategory);
+}
 
 
 // RENDER CARDS
@@ -1042,6 +1060,8 @@ function openEditModal(item) {
         return;
     }
 
+    editingAuthorizedEmail = normalizedEmail;
+
     editingBranchIndex = directory.indexOf(item);
     if (editingBranchIndex === -1) {
         return;
@@ -1085,7 +1105,7 @@ function parseEditedList(value) {
     return items.length > 1 ? items : (items[0] || "");
 }
 
-function saveBranchEdit(event) {
+async function saveBranchEdit(event) {
     event.preventDefault();
 
     if (editingBranchIndex < 0) {
@@ -1145,9 +1165,27 @@ function saveBranchEdit(event) {
         item.counsellorNo = contactNo;
     }
 
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(directory));
-    closeEditModal();
-    switchTab(category);
+    try {
+        const response = await fetch("/api/directory", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                email: editingAuthorizedEmail,
+                directory
+            })
+        });
+
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) {
+            alert(result.error || "Could not save the directory. Please try again.");
+            return;
+        }
+
+        closeEditModal();
+        switchTab(category);
+    } catch (error) {
+        alert("Could not save the directory because the server is unavailable.");
+    }
 }
 
 document.getElementById("editModal").addEventListener("click", event => {
@@ -1228,7 +1266,7 @@ function switchTab(category) {
 
 // INITIAL DISPLAY
 
-switchTab("School");
+loadSharedDirectory();
 
 </script>
 
