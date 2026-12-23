@@ -17,10 +17,31 @@ function readLocalDirectory() {
     return JSON.parse(fs.readFileSync(filePath, "utf8"));
 }
 
+function githubConfig() {
+    const token = (process.env.GITHUB_TOKEN || "").trim();
+    // Accept "owner/repo" or a pasted repository URL.
+    const repo = (process.env.GITHUB_REPO || "")
+        .trim()
+        .replace(/^https?:\/\/github\.com\//i, "")
+        .replace(/\/+$/, "")
+        .replace(/\.git$/i, "");
+    const branch = (process.env.GITHUB_BRANCH || "").trim() || "main";
+    return { token, repo, branch };
+}
+
+function githubError(action, status, repo, branch) {
+    const hints = {
+        401: "GITHUB_TOKEN is wrong or expired.",
+        403: "The token lacks Contents: Read and write permission, or GitHub is limiting requests.",
+        404: `directory.json was not found in ${repo} on branch ${branch}, or the token has no access to that repository.`,
+        409: "The file changed while saving, or a branch rule blocked it. Reload and try again.",
+        422: "GitHub rejected the update. Check GITHUB_BRANCH."
+    };
+    return new Error(`Could not ${action} directory.json (GitHub ${status}). ${hints[status] || ""}`.trim());
+}
+
 async function readGithubDirectory() {
-    const token = process.env.GITHUB_TOKEN;
-    const repo = process.env.GITHUB_REPO;
-    const branch = process.env.GITHUB_BRANCH || "main";
+    const { token, repo, branch } = githubConfig();
 
     if (!token || !repo) {
         return readLocalDirectory();
@@ -38,7 +59,7 @@ async function readGithubDirectory() {
     );
 
     if (!response.ok) {
-        throw new Error("Could not read directory.json from GitHub");
+        throw githubError("read", response.status, repo, branch);
     }
 
     const file = await response.json();
@@ -46,12 +67,11 @@ async function readGithubDirectory() {
 }
 
 async function writeGithubDirectory(directory) {
-    const token = process.env.GITHUB_TOKEN;
-    const repo = process.env.GITHUB_REPO;
-    const branch = process.env.GITHUB_BRANCH || "main";
+    const { token, repo, branch } = githubConfig();
 
     if (!token || !repo) {
-        throw new Error("GITHUB_TOKEN and GITHUB_REPO must be configured");
+        const missing = [!token && "GITHUB_TOKEN", !repo && "GITHUB_REPO"].filter(Boolean);
+        throw new Error(`Missing in Vercel environment variables: ${missing.join(", ")}. Add them, then redeploy.`);
     }
 
     const apiUrl = `https://api.github.com/repos/${repo}/contents/directory.json`;
@@ -64,7 +84,7 @@ async function writeGithubDirectory(directory) {
     });
 
     if (!getResponse.ok) {
-        throw new Error("Could not read the current directory.json");
+        throw githubError("read", getResponse.status, repo, branch);
     }
 
     const currentFile = await getResponse.json();
@@ -85,8 +105,8 @@ async function writeGithubDirectory(directory) {
     });
 
     if (!putResponse.ok) {
-        const details = await putResponse.text();
-        throw new Error(`Could not update directory.json: ${details}`);
+        console.error(await putResponse.text());
+        throw githubError("update", putResponse.status, repo, branch);
     }
 }
 
