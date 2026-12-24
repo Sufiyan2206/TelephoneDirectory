@@ -634,6 +634,9 @@
     "principalNo": "9502695707",
     "accountantName": "Mohd Abdul Aleem",
     "accountantNo": "6303413177",
+    "landlineNo": [
+      "9502695707"
+    ],
     "branchDirector": "Syed Muhammad Nayeem",
     "branchDirectorNo": "9573210311"
   },
