@@ -621,12 +621,11 @@
     "principalNo": "7416665722",
     "accountantName": "Mohd Imran",
     "accountantNo": "9849728203",
-    "branchDirector": "Syed Muhammad Nayeem",
-    "branchDirectorNo": "9573210311",
     "landlineNo": [
-      "29880622",
-      "29880522"
-    ]
+      "7416665722"
+    ],
+    "branchDirector": "Syed Muhammad Nayeem",
+    "branchDirectorNo": "9573210311"
   },
   {
     "branch": "Hifz Academy - Rajendranagar",
