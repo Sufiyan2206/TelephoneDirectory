@@ -241,17 +241,16 @@
   },
   {
     "branch": "MS Future School Mallepally Boys",
-    "counsellor": "Shazia Begum",
-    "counsellorNo": "7075531855",
     "principalName": "Juveria Nazish",
     "principalNo": "9248006122",
     "landlineNo": [
-      "23343422",
-      "23343522",
-      "23343622"
+      "23343422"
     ],
     "accountantName": "Syed Attaullah Hussaini",
-    "accountantNo": "8019914043"
+    "accountantNo": "8019914043",
+    "category": "School",
+    "counsellor": "Shazia Begum",
+    "counsellorNo": "7075531855"
   },
   {
     "branch": "MS Future School Mallepally Girls",
