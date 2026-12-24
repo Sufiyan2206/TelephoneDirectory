@@ -133,12 +133,10 @@
   },
   {
     "branch": "MS Creative School Sitaphalmandi",
-    "counsellor": "Zaheda",
-    "counsellorNo": "8309789070",
     "principalName": "Yawar Unnisa",
     "principalNo": "9908455822",
     "landlineNo": [
-      "27096422"
+      "9100948922"
     ],
     "accountantName": [
       "Mohd Mamoon Mehraj",
@@ -147,7 +145,10 @@
     "accountantNo": [
       "9706247722",
       "8555093185"
-    ]
+    ],
+    "category": "School",
+    "counsellor": "Zaheda",
+    "counsellorNo": "8309789070"
   },
   {
     "branch": "MS Creative School Musheerabad",
