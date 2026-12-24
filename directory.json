@@ -438,6 +438,10 @@
     "accountantNo": "9885686798",
     "principalName": "Masarath Jahan",
     "principalNo": "9246564122",
+    "landlineNo": [
+      "24411220",
+      "24411221"
+    ],
     "branchDirector": "Ahmed Abdul Wasay",
     "branchDirectorNo": "9030045322"
   },
