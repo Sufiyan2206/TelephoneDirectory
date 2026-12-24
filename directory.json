@@ -467,6 +467,11 @@
     "accountantNo": "9398327979",
     "principalName": "Mohammed Abdul Basith",
     "principalNo": "9248000322",
+    "landlineNo": [
+      "66334422",
+      "66334622",
+      "66717022"
+    ],
     "branchDirector": "Mohammed Ghouse",
     "branchDirectorNo": "9248001822"
   },
