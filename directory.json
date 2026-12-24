@@ -581,12 +581,12 @@
     "accountantNo": "9390584030",
     "principalName": "Sameera Farheen",
     "principalNo": "8977012622",
-    "branchDirector": "Anjum Sultana",
-    "branchDirectorNo": "7702890822",
     "landlineNo": [
       "29310024",
       "29310025"
-    ]
+    ],
+    "branchDirector": "Anjum Sultana",
+    "branchDirectorNo": "7702890822"
   },
   {
     "branch": "Hifz Academy - Santosh Nagar",
