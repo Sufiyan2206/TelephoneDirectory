@@ -74,8 +74,6 @@
   },
   {
     "branch": "MS Creative School Malakpet",
-    "counsellor": "Afreen",
-    "counsellorNo": "9052118001",
     "principalName": "Zaheda Begum,Asma Sultana, Mohammed Abdul Salam",
     "principalNo": [
       "9248001522",
@@ -83,9 +81,8 @@
       "9032017622"
     ],
     "landlineNo": [
-      "24527262",
-      "24411210",
-      "24411211"
+      "2441216",
+      "2441217"
     ],
     "accountantName": [
       "Shaik Mohsin",
@@ -94,7 +91,10 @@
     "accountantNo": [
       "9392587170",
       "7660894662"
-    ]
+    ],
+    "category": "School",
+    "counsellor": "Afreen",
+    "counsellorNo": "9052118001"
   },
   {
     "branch": "MS Creative School Malakpet Boys",
