@@ -265,19 +265,19 @@
   },
   {
     "branch": "MS Creative School Muradnagar Girls",
-    "counsellor": "Fouzia",
-    "counsellorNo": "7702946022",
     "principalName": "Naziha Khatoon, Kausar Arif",
     "principalNo": [
       "9618945522",
       "9246201322"
     ],
     "landlineNo": [
-      "23533422",
       "23533522"
     ],
     "accountantName": "Kareem Unissa",
-    "accountantNo": "9398040521"
+    "accountantNo": "9398040521",
+    "category": "School",
+    "counsellor": "Fouzia",
+    "counsellorNo": "7702946022"
   },
   {
     "branch": "MS Creative School Muradnagar Boys",
