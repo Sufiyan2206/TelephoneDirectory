@@ -98,17 +98,17 @@
   },
   {
     "branch": "MS Creative School Malakpet Boys",
-    "counsellor": "Zenab",
-    "counsellorNo": "9327206663",
     "principalName": "Mohammed Sanvar Sulthana",
     "principalNo": "9182738977",
     "landlineNo": [
       "24527262",
-      "24411210",
       "24411211"
     ],
     "accountantName": "Syed Fareena Sultana",
-    "accountantNo": "8939416422"
+    "accountantNo": "8939416422",
+    "category": "School",
+    "counsellor": "Zenab",
+    "counsellorNo": "9327206663"
   },
   {
     "branch": "MS Creative School Malakpet Girls",
