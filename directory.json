@@ -371,11 +371,12 @@
     "accountantNo": "8686282738",
     "principalName": "Rumaisa Yusra",
     "principalNo": "9248000322",
-    "branchDirector": "Sarah Yasmeen",
-    "branchDirectorNo": "9246210722",
     "landlineNo": [
-      ""
-    ]
+      "23562322",
+      "23562422"
+    ],
+    "branchDirector": "Sarah Yasmeen",
+    "branchDirectorNo": "9246210722"
   },
   {
     "branch": "MS Junior College - Charminar Boys",
