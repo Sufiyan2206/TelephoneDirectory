@@ -309,8 +309,6 @@
   },
   {
     "branch": "MS Creative School Tolichowki Boys",
-    "counsellor": "Aafreen Begum",
-    "counsellorNo": "7288985176",
     "principalName": "Sumrana Naaz, Asma Sultana",
     "principalNo": [
       "7386107022",
@@ -318,10 +316,14 @@
     ],
     "landlineNo": [
       "23565722",
-      "23565822"
+      "23565822",
+      "7702879622"
     ],
     "accountantName": "Mohammed Imran",
-    "accountantNo": "9849728203"
+    "accountantNo": "9849728203",
+    "category": "School",
+    "counsellor": "Aafreen Begum",
+    "counsellorNo": "7288985176"
   },
   {
     "branch": "MS Creative School Tolichowki Girls",
