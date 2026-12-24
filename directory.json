@@ -28,13 +28,10 @@
   },
   {
     "branch": "MS Creative School Madannapet",
-    "counsellor": "Nasreen",
-    "counsellorNo": "9705901978",
     "principalName": "Shaizadi Naiyar",
     "principalNo": "9246566722",
     "landlineNo": [
-      "24417737",
-      "24417736"
+      "24417737"
     ],
     "accountantName": [
       "Sadiq Khan",
@@ -43,7 +40,10 @@
     "accountantNo": [
       "9966310718",
       "7093655064"
-    ]
+    ],
+    "category": "School",
+    "counsellor": "Nasreen",
+    "counsellorNo": "9705901978"
   },
   {
     "branch": "MS Creative School Midhani Boys",
