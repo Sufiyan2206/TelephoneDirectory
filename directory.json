@@ -580,6 +580,10 @@
     "principalNo": "8247016565",
     "accountantName": "Mohammed Faheem",
     "accountantNo": "9700516943",
+    "landlineNo": [
+      "29330334",
+      "8247016565"
+    ],
     "branchDirector": "Syed Muhammad Nayeem",
     "branchDirectorNo": "9573210311"
   },
