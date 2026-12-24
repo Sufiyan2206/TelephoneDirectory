@@ -822,8 +822,11 @@
     "category": "School",
     "accountantName": "",
     "accountantNo": "",
-    "principalName": "Branch Incharge-Arshiya Khan",
+    "principalName": "Branch Incharge-Arshiya Khan principal : shifa azam",
     "principalNo": "9621871742",
+    "landlineNo": [
+      "8977014722"
+    ],
     "branchDirector": "MK Nizamuddin",
     "branchDirectorNo": "9248003022"
   },
