@@ -424,6 +424,10 @@
     "accountantNo": "7036786517",
     "principalName": "Ateeq Ahmed",
     "principalNo": "9121001422",
+    "landlineNo": [
+      "24556121",
+      "24556122"
+    ],
     "branchDirector": "Ahmed Abdul Wasay",
     "branchDirectorNo": "9030045322"
   },
