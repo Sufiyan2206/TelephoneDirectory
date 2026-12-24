@@ -566,6 +566,10 @@
     "principalNo": "9059915022",
     "accountantName": "Abdul Qader",
     "accountantNo": "6302263370",
+    "landlineNo": [
+      "9059915022",
+      "9346506951"
+    ],
     "branchDirector": "Syed Muhammad Nayeem",
     "branchDirectorNo": "9573210311"
   },
