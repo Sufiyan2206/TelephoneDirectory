@@ -112,15 +112,12 @@
   },
   {
     "branch": "MS Creative School Malakpet Girls",
-    "counsellor": "Rubeena",
-    "counsellorNo": "8688605677",
     "principalName": "Haneefa Fatima",
     "principalNo": "9100885322",
     "landlineNo": [
       "24411212",
       "24411213",
-      "24411215",
-      "24412622"
+      "24411215"
     ],
     "accountantName": [
       "Amana Unissa",
@@ -129,7 +126,10 @@
     "accountantNo": [
       "9966299810",
       "8801574297"
-    ]
+    ],
+    "category": "School",
+    "counsellor": "Rubeena",
+    "counsellorNo": "8688605677"
   },
   {
     "branch": "MS Creative School Sitaphalmandi",
