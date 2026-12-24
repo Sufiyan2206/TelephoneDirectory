@@ -14,8 +14,6 @@
   },
   {
     "branch": "MS Creative School Charminar Girls",
-    "counsellor": "Zaiba Fatima",
-    "counsellorNo": "8790342137",
     "principalName": "Salma Ara",
     "principalNo": "9248001922",
     "landlineNo": [
@@ -23,7 +21,10 @@
       "24567725"
     ],
     "accountantName": "Yahya Shakeel",
-    "accountantNo": "9535344800"
+    "accountantNo": "9535344800",
+    "category": "School",
+    "counsellor": "Zaiba Fatima",
+    "counsellorNo": "8790342137"
   },
   {
     "branch": "MS Creative School Madannapet",
