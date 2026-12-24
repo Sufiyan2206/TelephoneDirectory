@@ -294,16 +294,18 @@
   },
   {
     "branch": "MS Creative Kids Tolichowki",
-    "counsellor": "Sumaiya",
-    "counsellorNo": "9704478074",
     "principalName": "Humera Hamed",
     "principalNo": "9030023622",
     "landlineNo": [
       "23563422",
-      "23563522"
+      "23563522",
+      "9573407722"
     ],
     "accountantName": "Tauseef Ahmed",
-    "accountantNo": "8341283878"
+    "accountantNo": "8341283878",
+    "category": "School",
+    "counsellor": "Sumaiya",
+    "counsellorNo": "9704478074"
   },
   {
     "branch": "MS Creative School Tolichowki Boys",
