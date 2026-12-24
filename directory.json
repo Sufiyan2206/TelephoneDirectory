@@ -228,12 +228,16 @@
   },
   {
     "branch": "MS Creative School Suncity",
-    "counsellor": "Umera",
-    "counsellorNo": "9912839603",
     "principalName": "Ayesha Jahan",
     "principalNo": "7995503922",
     "accountantName": "Gulshan Begum",
-    "accountantNo": "8688561202"
+    "accountantNo": "8688561202",
+    "category": "School",
+    "landlineNo": [
+      "9059930622"
+    ],
+    "counsellor": "Umera",
+    "counsellorNo": "9912839603"
   },
   {
     "branch": "MS Future School Mallepally Boys",
