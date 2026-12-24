@@ -327,17 +327,19 @@
   },
   {
     "branch": "MS Creative School Tolichowki Girls",
-    "counsellor": "Sara Tasneem",
-    "counsellorNo": "9581237097",
     "principalName": "Mujeeb Unnisa",
     "principalNo": "9618988622",
     "landlineNo": [
       "23568422",
       "23568522",
-      "23568622"
+      "23568622",
+      "9246202822"
     ],
     "accountantName": "Wajid Khan",
-    "accountantNo": "9515045113"
+    "accountantNo": "9515045113",
+    "category": "School",
+    "counsellor": "Sara Tasneem",
+    "counsellorNo": "9581237097"
   },
   {
     "branch": "MS Degree College - Asif Nagar Women",
