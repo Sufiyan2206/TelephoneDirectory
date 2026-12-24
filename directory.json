@@ -167,15 +167,11 @@
   },
   {
     "branch": "MS Creative School Rajendranagar",
-    "counsellor": "Arshia Parveen",
-    "counsellorNo": "9908474216",
     "principalName": "Amreen Rasheed",
     "principalNo": "8790275847",
     "landlineNo": [
-      "29310014",
-      "29310015",
-      "29310034",
-      "29310035"
+      "9959277022",
+      "9618955322"
     ],
     "accountantName": [
       "Mohd Abdul Aleem",
@@ -184,7 +180,10 @@
     "accountantNo": [
       "6303413177",
       "8125724980"
-    ]
+    ],
+    "category": "School",
+    "counsellor": "Arshia Parveen",
+    "counsellorNo": "9908474216"
   },
   {
     "branch": "MS Creative School Rajendranagar Boys",
