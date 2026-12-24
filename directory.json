@@ -495,11 +495,12 @@
     "accountantNo": "9849364625",
     "principalName": "Amena Khatoon",
     "principalNo": "9246563622",
-    "branchDirector": "Shahida Sultana",
-    "branchDirectorNo": "9248001422",
     "landlineNo": [
-      "23591922"
-    ]
+      "23591922",
+      "66184422"
+    ],
+    "branchDirector": "Shahida Sultana",
+    "branchDirectorNo": "9248001422"
   },
   {
     "branch": "MS IOE - Mehdipatnam",
